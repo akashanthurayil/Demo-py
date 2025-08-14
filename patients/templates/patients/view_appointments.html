@@ -1,0 +1,49 @@
+{% extends 'patients/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Your Appointments</h2>
+
+    {% if appointments %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Place</th>
+                        <th>Reason</th>
+                        <th>Doctor Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Doctor Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.name }}</td>
+                            <td>{{ appointment.age }}</td>
+                            <td>{{ appointment.place }}</td>
+                            <td>{{ appointment.reason }}</td>
+                            <td>{{ appointment.doctor_name|default:"Pending" }}</td>
+                            <td>{{ appointment.date|default:"Pending" }}</td>
+                            <td>{{ appointment.time|default:"Pending" }}</td>
+                            <td>
+                                {% if appointment.doctor_fee %}
+                                    ₹{{ appointment.doctor_fee }}
+                                {% else %}
+                                    Pending
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center">No appointments booked yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

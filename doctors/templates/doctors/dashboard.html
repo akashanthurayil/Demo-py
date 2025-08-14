@@ -1,0 +1,116 @@
+{% extends 'doctors/base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Doctor Dashboard</h3>
+    <a href="{% url 'doctor_logout' %}" class="btn btn-danger">Logout</a>
+  </div>
+
+  <!-- Doctor Profile Section -->
+  <div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Doctor Profile</h5>
+    </div>
+    <div class="card-body">
+      {% if user.get_full_name %}
+        <p><strong>Name:</strong> {{ user.get_full_name }}</p>
+      {% else %}
+        <p><strong>Username:</strong> {{ user.username }}</p>
+      {% endif %}
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Specialization:</strong> {{ doctor_profile.specialization }}</p>
+      <p><strong>Available Days:</strong>
+        {% for day in available_days_list %}
+          {{ day }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+      </p>
+      <p><strong>Available Time:</strong> {{ doctor_profile.available_time }}</p>
+      <a href="{% url 'edit_doctor_profile' %}" class="btn btn-outline-primary mt-2">Edit Profile</a>
+    </div>
+  </div>
+
+  <!-- Appointment Schedule -->
+  <div class="card shadow mb-4">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0">Appointment Schedule</h5>
+    </div>
+    <div class="card-body">
+      {% if appointments %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Patient Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for appointment in appointments %}
+              <tr>
+                <td>{{ appointment.patient.user.get_full_name|default:appointment.patient.user.username }}</td>
+                <td>{{ appointment.date }}</td>
+                <td>{{ appointment.time }}</td>
+                <td>{{ appointment.reason }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>No appointments scheduled.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Add Medical History Button -->
+  <div class="d-flex justify-content-end mb-3">
+    <a href="{% url 'add_medical_history' %}" class="btn btn-success">
+      + Add Medical History
+    </a>
+  </div>
+
+  <!-- Patient Medical History -->
+  <div class="card shadow mb-4">
+    <div class="card-header bg-success text-white">
+      <h5 class="mb-0">Patient Medical History</h5>
+    </div>
+    <div class="card-body">
+      {% if histories %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead class="table-light">
+              <tr>
+                <th>Patient</th>
+                <th>Diagnosis</th>
+                <th>Medications</th>
+                <th>Allergies</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for history in histories %}
+              <tr>
+                <td>{{ history.patient.user.get_full_name|default:history.patient.user.username }}</td>
+                <td>{{ history.diagnosis }}</td>
+                <td>{{ history.medications }}</td>
+                <td>{{ history.allergies }}</td>
+                <td>{{ history.treatment_date }}</td>
+                <td><a href="{% url 'edit_medical_history' history.id %}"
+                 class="btn btn-sm btn-outline-primary">Edit</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>No medical history available.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

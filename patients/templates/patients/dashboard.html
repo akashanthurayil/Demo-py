@@ -1,0 +1,66 @@
+{% extends 'patients/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2 class="mb-4">Welcome to Your Dashboard</h2>
+    <div class="row justify-content-center gap-3 mb-5">
+        <div class="col-md-3">
+            <a href="{% url 'book_appointment' %}" class="btn btn-outline-primary w-100 p-3 rounded shadow-sm">
+                Book Appointment
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{% url 'view_medical_history' %}" class="btn btn-outline-success w-100 p-3 rounded shadow-sm">
+                View Medical History
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{% url 'billing_payments' %}" class="btn btn-outline-warning w-100 p-3 rounded shadow-sm">
+                Billing & Payments
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{% url 'patient_logout' %}" class="btn btn-outline-danger w-100 p-3 rounded shadow-sm">
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <h3 class="mb-3">Your Appointments</h3>
+    {% if appointments %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table-info">
+                <tr>
+                    <th>Doctor Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Fee</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.doctor_name|default:"Pending" }}</td>
+                    <td>{{ appointment.date|default:"Pending" }}</td>
+                    <td>{{ appointment.time|default:"Pending" }}</td>
+                    <td>{{ appointment.reason }}</td>
+                    <td>
+                        {% if appointment.doctor_fee %}
+                            ₹{{ appointment.doctor_fee }}
+                        {% else %}
+                            Pending
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="text-muted">No appointments booked yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

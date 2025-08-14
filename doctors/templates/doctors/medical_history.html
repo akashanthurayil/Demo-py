@@ -1,0 +1,48 @@
+{% extends 'doctors/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">
+      <h5 class="mb-0">Add Medical History</h5>
+    </div>
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+
+        <!-- Patient Username Input -->
+        <div class="mb-3">
+          <label for="patient_username" class="form-label">Patient Username</label>
+          <input type="text" name="patient_username" class="form-control" placeholder="Enter patient username" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="diagnosis" class="form-label">Diagnosis</label>
+          <textarea name="diagnosis" rows="2" class="form-control form-control-sm" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="medications" class="form-label">Medications</label>
+          <textarea name="medications" rows="2" class="form-control form-control-sm" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="allergies" class="form-label">Allergies</label>
+          <textarea name="allergies" rows="2" class="form-control form-control-sm"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="treatment_date" class="form-label">Treatment Date</label>
+          <input type="date" name="treatment_date" class="form-control" required>
+        </div>
+
+        <div class="text-end">
+          <button type="submit" class="btn btn-success">Save History</button>
+          <a href="{% url 'doctor_dashboard' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

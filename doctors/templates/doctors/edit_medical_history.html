@@ -1,0 +1,66 @@
+{% extends 'doctors/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+          <h4 class="mb-0">Edit Medical History</h4>
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+  <label class="form-label">Patient</label>
+
+  <!-- Display patient full name or username as readonly -->
+  <input type="text" class="form-control"
+         value="{{ form.instance.patient.user.get_full_name|default:form.instance.patient.user.username }}"
+         readonly>
+
+  <!-- Submit actual patient ID value via hidden field -->
+  {{ form.patient.as_hidden }}
+</div>
+
+            <div class="mb-3">
+              <label for="id_diagnosis" class="form-label">Diagnosis</label>
+              {{ form.diagnosis|add_class:"form-control form-control-sm" }}
+            </div>
+
+            <div class="mb-3">
+              <label for="id_medications" class="form-label">Medications</label>
+              {{ form.medications|add_class:"form-control form-control-sm" }}
+            </div>
+
+            <div class="mb-3">
+              <label for="id_allergies" class="form-label">Allergies</label>
+              {{ form.allergies|add_class:"form-control form-control-sm" }}
+            </div>
+
+            <div class="mb-3">
+              <label for="id_treatment_date" class="form-label">Treatment Date</label>
+              {{ form.treatment_date|add_class:"form-control" }}
+            </div>
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+              {{ form.errors }}
+            </div>
+            {% endif %}
+
+            <div class="d-flex justify-content-between">
+              <a href="{% url 'doctor_dashboard' %}" class="btn btn-secondary">Cancel</a>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

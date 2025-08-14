@@ -1,0 +1,42 @@
+{% extends 'doctors/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">Doctor Login</h4>
+        </div>
+        <div class="card-body">
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group mb-3">
+              <label for="id_username">Username</label>
+              <input type="text" name="username" id="id_username" class="form-control" value="{{ form.username.value|default_if_none:'' }}">
+              {% if form.username.errors %}
+                <small class="text-danger">{{ form.username.errors.0 }}</small>
+              {% endif %}
+            </div>
+
+            <div class="form-group mb-4">
+              <label for="id_password">Password</label>
+              <input type="password" name="password" id="id_password" class="form-control">
+              {% if form.password.errors %}
+                <small class="text-danger">{{ form.password.errors.0 }}</small>
+              {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+          </form>
+        </div>
+        <div class="card-footer text-center">
+          <small>Don't have an account? <a href="{% url 'doctor_register' %}">Register here</a></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

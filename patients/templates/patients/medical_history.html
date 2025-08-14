@@ -1,0 +1,18 @@
+{% extends 'patients/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Your Medical History</h2>
+  <ul class="list-group">
+    {% for history in histories %}
+      <li class="list-group-item">
+        <strong>Date:</strong> {{ history.treatment_date }}<br>
+        <strong>Diagnosis:</strong> {{ history.diagnosis }}<br>
+        <strong>Medications:</strong> {{ history.medications }}<br>
+        <strong>Allergies:</strong> {{ history.allergies }}
+      </li>
+    {% empty %}
+      <li class="list-group-item">No history available.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

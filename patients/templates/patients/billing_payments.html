@@ -1,0 +1,42 @@
+{% extends 'patients/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Billing & Payments</h2>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            Your Billing Summary
+        </div>
+        <div class="card-body">
+            <p><strong>Total Appointments:</strong> 3</p>
+            <p><strong>Total Amount Paid:</strong> ₹1500</p>
+            <p><strong>Pending Payments:</strong> ₹500</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            Payment Options
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="amount" class="form-label">Enter Amount</label>
+                    <input type="number" class="form-control" id="amount" name="amount" placeholder="Enter amount to pay">
+                </div>
+                <div class="mb-3">
+                    <label for="payment_method" class="form-label">Select Payment Method</label>
+                    <select class="form-select" id="payment_method" name="payment_method">
+                        <option value="upi">UPI</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="netbanking">Net Banking</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Make Payment</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
